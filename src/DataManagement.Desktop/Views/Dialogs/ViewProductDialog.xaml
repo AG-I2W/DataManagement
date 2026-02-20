@@ -1,0 +1,194 @@
+<Window x:Class="DataManagement.Desktop.Views.Dialogs.ViewProductDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        Title="View Product Details"
+        Height="700" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource DashboardContentBgBrush}">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Product Details Section -->
+        <Border Grid.Row="0" 
+                Background="{DynamicResource DashboardCardBgBrush}"
+                BorderBrush="{DynamicResource DashboardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="20"
+                Margin="0,0,0,20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Header -->
+                <TextBlock Grid.Row="0" Grid.ColumnSpan="4" 
+                           Text="Product Information"
+                           FontSize="18" FontWeight="Bold"
+                           Foreground="{DynamicResource DashboardTextPrimaryBrush}"
+                           Margin="0,0,0,15"/>
+
+                <!-- Row 1 -->
+                <TextBlock Grid.Row="1" Grid.Column="0" 
+                           Text="Product Name:" 
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource DashboardTextPrimaryBrush}"
+                           Margin="0,5"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" 
+                           Name="ProductNameText"
+                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"
+                           Margin="0,5"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="2" 
+                           Text="Brand:" 
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource DashboardTextPrimaryBrush}"
+                           Margin="20,5,0,5"/>
+                <TextBlock Grid.Row="1" Grid.Column="3" 
+                           Name="BrandText"
+                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"
+                           Margin="0,5"/>
+
+                <!-- Row 2 -->
+                <TextBlock Grid.Row="2" Grid.Column="0" 
+                           Text="Category:" 
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource DashboardTextPrimaryBrush}"
+                           Margin="0,5"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" 
+                           Name="CategoryText"
+                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"
+                           Margin="0,5"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="2" 
+                           Text="Average Price:" 
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource DashboardTextPrimaryBrush}"
+                           Margin="20,5,0,5"/>
+                <TextBlock Grid.Row="2" Grid.Column="3" 
+                           Name="AvgPriceText"
+                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"
+                           Margin="0,5"/>
+
+                <!-- Row 3 -->
+                <TextBlock Grid.Row="3" Grid.Column="0" 
+                           Text="Barcode:" 
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource DashboardTextPrimaryBrush}"
+                           Margin="0,5"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" 
+                           Name="BarcodeText"
+                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"
+                           Margin="0,5"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="2" 
+                           Text="Unit Type:" 
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource DashboardTextPrimaryBrush}"
+                           Margin="20,5,0,5"/>
+                <TextBlock Grid.Row="3" Grid.Column="3" 
+                           Name="UnitTypeText"
+                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"
+                           Margin="0,5"/>
+            </Grid>
+        </Border>
+
+        <!-- Receipts Section -->
+        <Border Grid.Row="1" 
+                Background="{DynamicResource DashboardCardBgBrush}"
+                BorderBrush="{DynamicResource DashboardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Receipts Header -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                    <TextBlock Text="Associated Receipts ("
+                               FontSize="16" FontWeight="Bold"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <TextBlock Name="ReceiptCountText"
+                               Text="0"
+                               FontSize="16" FontWeight="Bold"
+                               Foreground="{DynamicResource SystemControlBackgroundAccentBrush}"/>
+                    <TextBlock Text=")"
+                               FontSize="16" FontWeight="Bold"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                </StackPanel>
+
+                <!-- Receipts DataGrid -->
+                <DataGrid Grid.Row="1" 
+                          Name="ReceiptsDataGrid"
+                          Style="{DynamicResource ModernDataGridStyle}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          MouseDoubleClick="ReceiptsDataGrid_MouseDoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Receipt ID" Binding="{Binding ReceiptId}" Width="80"/>
+                        <DataGridTextColumn Header="Store" Binding="{Binding StoreName}" Width="150"/>
+                        <DataGridTextColumn Header="Date" Binding="{Binding PurchaseDate, StringFormat='{}{0:MM/dd/yyyy}'}" Width="100"/>
+                        <DataGridTextColumn Header="Total" Binding="{Binding TotalAmount, StringFormat='{}{0:C}'}" Width="100"/>
+                        <DataGridTextColumn Header="Payment" Binding="{Binding PaymentMethod}" Width="120"/>
+                        <DataGridTextColumn Header="Receipt #" Binding="{Binding ReceiptNumber}" Width="120"/>
+                        <DataGridTemplateColumn Header="Actions" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="View Receipt" 
+                                            Background="{DynamicResource PrimaryColorBrush}"
+                                            Foreground="White"
+                                            Padding="10,5" 
+                                            Click="ViewReceipt_Click"
+                                            Tag="{Binding ReceiptId}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Empty State -->
+                <StackPanel Grid.Row="1"
+                            Name="EmptyStatePanel"
+                            Visibility="Collapsed"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="📦"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,10"/>
+                    <TextBlock Text="No receipts found for this product"
+                               FontSize="16"
+                               Foreground="{DynamicResource DashboardTextSecondaryBrush}"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Close Button -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Close" 
+                    Padding="20,10" 
+                    MinWidth="100"
+                    Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

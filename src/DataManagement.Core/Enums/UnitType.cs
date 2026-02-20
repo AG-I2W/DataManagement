@@ -1,0 +1,36 @@
+namespace DataManagement.Core.Enums;
+
+public enum UnitType
+{
+    Piece = 0,
+    Kilogram = 1,
+    Gram = 2,
+    Pound = 3,
+    Ounce = 4,
+    Liter = 5,
+    Milliliter = 6,
+    Gallon = 7,
+    Quart = 8,
+    Pint = 9,
+    Cup = 10,
+    FluidOunce = 11,
+    Tablespoon = 12,
+    Teaspoon = 13,
+    Meter = 14,
+    Centimeter = 15,
+    Inch = 16,
+    Foot = 17,
+    Yard = 18,
+    SquareFoot = 19,
+    SquareMeter = 20,
+    Dozen = 21,
+    Pack = 22,
+    Box = 23,
+    Bottle = 24,
+    Can = 25,
+    Bag = 26,
+    Roll = 27,
+    Sheet = 28,
+    Tube = 29,
+    Container = 30
+}

@@ -1,0 +1,17 @@
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\bin\Debug\net9.0\DataManagement.Infrastructure.deps.json
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\bin\Debug\net9.0\DataManagement.Infrastructure.runtimeconfig.json
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\bin\Debug\net9.0\DataManagement.Infrastructure.dll
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\bin\Debug\net9.0\DataManagement.Infrastructure.pdb
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\bin\Debug\net9.0\DataManagement.Core.dll
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\bin\Debug\net9.0\DataManagement.Core.pdb
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\DataManagement.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\DataManagement.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\DataManagement.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\DataManagement.Infrastructure.AssemblyInfo.cs
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\DataManagement.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\DataMana.C8B67BA8.Up2Date
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\DataManagement.Infrastructure.dll
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\refint\DataManagement.Infrastructure.dll
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\DataManagement.Infrastructure.pdb
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\DataManagement.Infrastructure.genruntimeconfig.cache
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Infrastructure\obj\Debug\net9.0\ref\DataManagement.Infrastructure.dll

@@ -1,0 +1,287 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\views\\dialogs\\editreceiptwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\views\\dialogs\\editreceiptwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67AC3383-86A8-464F-B3DF-DB9B2FD118C9}|src\\DataManagement.Api\\DataManagement.Api.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.api\\controllers\\receiptscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67AC3383-86A8-464F-B3DF-DB9B2FD118C9}|src\\DataManagement.Api\\DataManagement.Api.csproj|solutionrelative:src\\datamanagement.api\\controllers\\receiptscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\services\\implementations\\apiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\services\\implementations\\apiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\services\\implementations\\authenticationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\services\\implementations\\authenticationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\views\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\views\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\views\\dialogs\\addreceiptitemdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\views\\dialogs\\addreceiptitemdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\views\\tagsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\views\\tagsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Anshul.Gupta\\AppData\\Local\\SourceServer\\8e00d465eba1b58e720efc88803488018b7653a713fbe8a40e2f6f41a7457848\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\System\\Windows\\Markup\\XamlReader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\views\\categoriesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\views\\categoriesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\views\\productsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\views\\productsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.desktop\\views\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8C077F8F-2921-4393-821D-6605BA1D69A4}|src\\DataManagement.Desktop\\DataManagement.Desktop.csproj|solutionrelative:src\\datamanagement.desktop\\views\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Anshul.Gupta\\AppData\\Local\\SourceServer\\c13db44c572a1175f958ba90f15cb22d1b8a412da50ff23046027f7c7a75f7b7\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\MS\\Internal\\AppModel\\ResourcePart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67AC3383-86A8-464F-B3DF-DB9B2FD118C9}|src\\DataManagement.Api\\DataManagement.Api.csproj|c:\\users\\anshul.gupta\\projects\\rnd\\datamanagement\\src\\datamanagement.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{67AC3383-86A8-464F-B3DF-DB9B2FD118C9}|src\\DataManagement.Api\\DataManagement.Api.csproj|solutionrelative:src\\datamanagement.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\obj\\Debug\\net9.0-windows\\Views\\LoginWindow.g.i.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\DataManagement.Desktop\\obj\\Debug\\net9.0-windows\\Views\\LoginWindow.g.i.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:135:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1391211232:0:{83107a3e-496a-485e-b455-16ddb978e55e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:404174160:0:{83107a3e-496a-485e-b455-16ddb978e55e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:194070657:0:{83107a3e-496a-485e-b455-16ddb978e55e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:51845794:0:{83107a3e-496a-485e-b455-16ddb978e55e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ReceiptsController.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Api\\Controllers\\ReceiptsController.cs",
+              "RelativeDocumentMoniker": "src\\DataManagement.Api\\Controllers\\ReceiptsController.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Api\\Controllers\\ReceiptsController.cs",
+              "RelativeToolTip": "src\\DataManagement.Api\\Controllers\\ReceiptsController.cs",
+              "ViewState": "AgIAAK4CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T17:22:19.493Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EditReceiptWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\Dialogs\\EditReceiptWindow.xaml.cs",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\Views\\Dialogs\\EditReceiptWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\Dialogs\\EditReceiptWindow.xaml.cs",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\Views\\Dialogs\\EditReceiptWindow.xaml.cs",
+              "ViewState": "AgIAACABAAAAAAAAAAAewDgBAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T17:10:19.345Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AddReceiptItemDialog.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\Dialogs\\AddReceiptItemDialog.xaml.cs",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\Views\\Dialogs\\AddReceiptItemDialog.xaml.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\Dialogs\\AddReceiptItemDialog.xaml.cs",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\Views\\Dialogs\\AddReceiptItemDialog.xaml.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAAA4wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T17:08:05.859Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\App.xaml.cs",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\App.xaml.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\App.xaml.cs",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\App.xaml.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAewF8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T00:17:15.015Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ProductsView.xaml",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\ProductsView.xaml",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\Views\\ProductsView.xaml",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\ProductsView.xaml",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\Views\\ProductsView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-18T02:42:49.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "DashboardView.xaml",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\DashboardView.xaml",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\Views\\DashboardView.xaml",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\DashboardView.xaml",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\Views\\DashboardView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-18T02:41:48.546Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ResourcePart.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\AppData\\Local\\SourceServer\\c13db44c572a1175f958ba90f15cb22d1b8a412da50ff23046027f7c7a75f7b7\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\MS\\Internal\\AppModel\\ResourcePart.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\SourceServer\\c13db44c572a1175f958ba90f15cb22d1b8a412da50ff23046027f7c7a75f7b7\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\MS\\Internal\\AppModel\\ResourcePart.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\AppData\\Local\\SourceServer\\c13db44c572a1175f958ba90f15cb22d1b8a412da50ff23046027f7c7a75f7b7\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\MS\\Internal\\AppModel\\ResourcePart.cs",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\SourceServer\\c13db44c572a1175f958ba90f15cb22d1b8a412da50ff23046027f7c7a75f7b7\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\MS\\Internal\\AppModel\\ResourcePart.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAcwFAAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T00:17:53.225Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LoginWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\LoginWindow.xaml.cs",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\Views\\LoginWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\LoginWindow.xaml.cs",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\Views\\LoginWindow.xaml.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAewH0AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T00:17:14.936Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthenticationService.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Services\\Implementations\\AuthenticationService.cs",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\Services\\Implementations\\AuthenticationService.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Services\\Implementations\\AuthenticationService.cs",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\Services\\Implementations\\AuthenticationService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAA6wB4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T00:17:14.981Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TagsView.xaml",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\TagsView.xaml",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\Views\\TagsView.xaml",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\TagsView.xaml",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\Views\\TagsView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-18T02:43:50.542Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ApiService.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Services\\Implementations\\ApiService.cs",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\Services\\Implementations\\ApiService.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Services\\Implementations\\ApiService.cs",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\Services\\Implementations\\ApiService.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAewGkAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T00:17:14.995Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "XamlReader.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\AppData\\Local\\SourceServer\\8e00d465eba1b58e720efc88803488018b7653a713fbe8a40e2f6f41a7457848\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\System\\Windows\\Markup\\XamlReader.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\SourceServer\\8e00d465eba1b58e720efc88803488018b7653a713fbe8a40e2f6f41a7457848\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\System\\Windows\\Markup\\XamlReader.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\AppData\\Local\\SourceServer\\8e00d465eba1b58e720efc88803488018b7653a713fbe8a40e2f6f41a7457848\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\System\\Windows\\Markup\\XamlReader.cs",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\SourceServer\\8e00d465eba1b58e720efc88803488018b7653a713fbe8a40e2f6f41a7457848\\src\\Microsoft.DotNet.Wpf\\src\\PresentationFramework\\System\\Windows\\Markup\\XamlReader.cs",
+              "ViewState": "AgIAAOQBAAAAAAAAAAAewPwBAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-17T17:39:19.526Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CategoriesView.xaml",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\CategoriesView.xaml",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\Views\\CategoriesView.xaml",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\Views\\CategoriesView.xaml",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\Views\\CategoriesView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-18T02:42:56.707Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Api\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "src\\DataManagement.Api\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Api\\Properties\\launchSettings.json",
+              "RelativeToolTip": "src\\DataManagement.Api\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-16T21:55:51.032Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "LoginWindow.g.i.cs",
+              "DocumentMoniker": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\obj\\Debug\\net9.0-windows\\Views\\LoginWindow.g.i.cs",
+              "RelativeDocumentMoniker": "src\\DataManagement.Desktop\\obj\\Debug\\net9.0-windows\\Views\\LoginWindow.g.i.cs",
+              "ToolTip": "C:\\Users\\Anshul.Gupta\\Projects\\RnD\\DataManagement\\src\\DataManagement.Desktop\\obj\\Debug\\net9.0-windows\\Views\\LoginWindow.g.i.cs",
+              "RelativeToolTip": "src\\DataManagement.Desktop\\obj\\Debug\\net9.0-windows\\Views\\LoginWindow.g.i.cs",
+              "ViewState": "AgIAALIAAAAAAAAAAAAlwMgAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T15:28:07.896Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

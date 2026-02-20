@@ -1,0 +1,86 @@
+<UserControl x:Class="DataManagement.Desktop.Views.StoresView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.modernwpf.com/2019">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Button Grid.Column="1" Content="Add Store" 
+                    Background="{DynamicResource SystemControlBackgroundAccentBrush}"
+                    Foreground="White"
+                    Padding="20,10"
+                    Click="AddStore_Click"/>
+        </Grid>
+
+        <!-- Search -->
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <TextBox Name="SearchTextBox" Grid.Column="0" Margin="0,0,10,0"
+                     Background="{DynamicResource DashboardCardBgBrush}"
+                     Foreground="{DynamicResource DashboardTextPrimaryBrush}"
+                     BorderBrush="{DynamicResource DashboardBorderBrush}"
+                     Padding="8,6"
+                     TextChanged="SearchTextBox_TextChanged"
+                     KeyDown="SearchTextBox_KeyDown"/>
+            <Button Grid.Column="1" Content="Search" Click="Search_Click" Padding="15,8"/>
+        </Grid>
+
+        <!-- Stores List -->
+        <DataGrid Grid.Row="2" Name="StoresDataGrid" 
+                  Style="{StaticResource ModernDataGridStyle}"
+                  MouseDoubleClick="StoresDataGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Store Name" Binding="{Binding StoreName}" Width="200"/>
+                <DataGridTextColumn Header="Address" Binding="{Binding StoreAddress}" Width="250"/>
+                <DataGridTextColumn Header="City" Binding="{Binding City}" Width="120"/>
+                <DataGridTextColumn Header="State" Binding="{Binding State}" Width="80"/>
+                <DataGridTextColumn Header="Phone" Binding="{Binding PhoneNumber}" Width="120"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding StoreType}" Width="100"/>
+                <DataGridCheckBoxColumn Header="Active" Binding="{Binding IsActive}" Width="70"/>
+                <DataGridTemplateColumn Header="Actions" Width="250">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Receipts" Margin="2" Padding="8,4" Click="ViewReceipts_Click"
+                                        Tag="{Binding StoreId}"
+                                        Background="{DynamicResource SystemControlBackgroundAccentBrush}"
+                                        Foreground="White"/>
+                                <Button Content="Edit" Margin="2" Padding="8,4" Click="EditStore_Click"
+                                        Tag="{Binding StoreId}"/>
+                                <Button Content="Delete" Margin="2" Padding="8,4" Click="DeleteStore_Click"
+                                        Tag="{Binding StoreId}" Background="DarkRed" Foreground="White"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Loading Indicator -->
+        <Grid Grid.Row="2" Background="#80FFFFFF" Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ui:ProgressRing IsActive="True" Width="50" Height="50"/>
+                <TextBlock Text="Loading stores..." FontSize="14" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

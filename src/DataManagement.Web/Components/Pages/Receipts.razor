@@ -1,0 +1,174 @@
+@page "/receipts"
+
+<PageTitle>Receipts - Receipt Management</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h2">
+                    <i class="bi bi-receipt-cutoff text-primary"></i> My Receipts
+                </h1>
+                <button class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Add Receipt
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" class="form-control" placeholder="Search receipts...">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select">
+                <option selected>All Categories</option>
+                <option>Groceries</option>
+                <option>Electronics</option>
+                <option>Clothing</option>
+                <option>Gas</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select">
+                <option selected>All Stores</option>
+                <option>Walmart</option>
+                <option>Target</option>
+                <option>Best Buy</option>
+                <option>Amazon</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <strong>Walmart</strong>
+                    <span class="badge bg-success">$45.67</span>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-1">
+                        <i class="bi bi-calendar3"></i> October 15, 2025
+                    </p>
+                    <p class="text-muted mb-2">
+                        <i class="bi bi-geo-alt"></i> 123 Main St, City
+                    </p>
+                    <div class="mb-2">
+                        <span class="badge bg-primary me-1">Groceries</span>
+                        <span class="badge bg-secondary">Food</span>
+                    </div>
+                    <small class="text-muted">5 items</small>
+                </div>
+                <div class="card-footer">
+                    <div class="btn-group w-100">
+                        <button class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-eye"></i> View
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <strong>Target</strong>
+                    <span class="badge bg-success">$23.45</span>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-1">
+                        <i class="bi bi-calendar3"></i> October 14, 2025
+                    </p>
+                    <p class="text-muted mb-2">
+                        <i class="bi bi-geo-alt"></i> 456 Oak Ave, City
+                    </p>
+                    <div class="mb-2">
+                        <span class="badge bg-warning me-1">Clothing</span>
+                        <span class="badge bg-info">Personal</span>
+                    </div>
+                    <small class="text-muted">2 items</small>
+                </div>
+                <div class="card-footer">
+                    <div class="btn-group w-100">
+                        <button class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-eye"></i> View
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <strong>Best Buy</strong>
+                    <span class="badge bg-success">$299.99</span>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-1">
+                        <i class="bi bi-calendar3"></i> October 13, 2025
+                    </p>
+                    <p class="text-muted mb-2">
+                        <i class="bi bi-geo-alt"></i> 789 Tech Blvd, City
+                    </p>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">Electronics</span>
+                        <span class="badge bg-dark">Tech</span>
+                    </div>
+                    <small class="text-muted">1 item</small>
+                </div>
+                <div class="card-footer">
+                    <div class="btn-group w-100">
+                        <button class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-eye"></i> View
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <nav>
+            <ul class="pagination">
+                <li class="page-item disabled">
+                    <span class="page-link">Previous</span>
+                </li>
+                <li class="page-item active">
+                    <span class="page-link">1</span>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">2</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">3</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>

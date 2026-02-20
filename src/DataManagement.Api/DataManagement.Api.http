@@ -1,0 +1,31 @@
+@DataManagement.Api_HostAddress = http://localhost:5094
+
+GET {{DataManagement.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+# Test Registration
+POST {{DataManagement.Api_HostAddress}}/api/Auth/register
+Content-Type: application/json
+
+{
+  "Username": "testuser2024",
+  "Email": "testuser2024@example.com", 
+  "Password": "Test123!",
+  "FirstName": "Test",
+  "LastName": "User"
+}
+
+###
+
+# Test Login
+POST {{DataManagement.Api_HostAddress}}/api/Auth/login
+Content-Type: application/json
+
+{
+  "Username": "uitest2024",
+  "Password": "Test123!"
+}
+
+###

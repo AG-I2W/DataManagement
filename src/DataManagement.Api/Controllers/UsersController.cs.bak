@@ -1,0 +1,439 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using DataManagement.Core.Models;
+using DataManagement.Core.DTOs;
+using DataManagement.Core.Interfaces;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace DataManagement.Api.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class UsersController : ControllerBase
+    {
+        private readonly IUserRepository _userRepository;
+        private readonly ILogger<UsersController> _logger;
+
+        public UsersController(IUserRepository userRepository, ILogger<UsersController> logger)
+        {
+            _userRepository = userRepository;
+            _logger = logger;
+        }
+
+        /// <summary>
+        /// Get all users with pagination
+        /// </summary>
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<UserDTO>>> GetUsers(
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10,
+            [FromQuery] string? searchTerm = null,
+            [FromQuery] bool? isActive = null)
+        {
+            try
+            {
+                var users = await _userRepository.GetUsersAsync(page, pageSize, searchTerm, isActive);
+                var userDTOs = users.Select(u => new UserDTO
+                {
+                    UserId = u.UserId,
+                    Username = u.Username,
+                    Email = u.Email,
+                    FirstName = u.FirstName,
+                    LastName = u.LastName,
+                    PhoneNumber = u.PhoneNumber,
+                    IsActive = u.IsActive,
+                    CreatedAt = u.CreatedAt,
+                    UpdatedAt = u.UpdatedAt,
+                    LastLoginAt = u.LastLoginAt
+                });
+
+                return Ok(userDTOs);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving users");
+                return StatusCode(500, "Internal server error occurred while retrieving users");
+            }
+        }
+
+        /// <summary>
+        /// Get user by ID
+        /// </summary>
+        [HttpGet("{id}")]
+        public async Task<ActionResult<UserDTO>> GetUser(int id)
+        {
+            try
+            {
+                var user = await _userRepository.GetByIdAsync(id);
+                if (user == null)
+                {
+                    return NotFound($"User with ID {id} not found");
+                }
+
+                var userDTO = new UserDTO
+                {
+                    UserId = user.UserId,
+                    Username = user.Username,
+                    Email = user.Email,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    PhoneNumber = user.PhoneNumber,
+                    IsActive = user.IsActive,
+                    CreatedAt = user.CreatedAt,
+                    UpdatedAt = user.UpdatedAt,
+                    LastLoginAt = user.LastLoginAt
+                };
+
+                return Ok(userDTO);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving user with ID {UserId}", id);
+                return StatusCode(500, "Internal server error occurred while retrieving user");
+            }
+        }
+
+        /// <summary>
+        /// Register a new user
+        /// </summary>
+        [HttpPost("register")]
+        public async Task<ActionResult<UserDTO>> Register(CreateUserDTO createUserDTO)
+        {
+            try
+            {
+                // Check if username or email already exists
+                var existingUser = await _userRepository.GetByUsernameAsync(createUserDTO.Username);
+                if (existingUser != null)
+                {
+                    return BadRequest("Username already exists");
+                }
+
+                existingUser = await _userRepository.GetByEmailAsync(createUserDTO.Email);
+                if (existingUser != null)
+                {
+                    return BadRequest("Email already exists");
+                }
+
+                // Hash the password
+                var passwordHash = HashPassword(createUserDTO.Password);
+
+                var user = new User
+                {
+                    Username = createUserDTO.Username,
+                    Email = createUserDTO.Email,
+                    PasswordHash = passwordHash,
+                    FirstName = createUserDTO.FirstName,
+                    LastName = createUserDTO.LastName,
+                    PhoneNumber = createUserDTO.PhoneNumber,
+                    IsActive = true,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+
+                await _userRepository.AddAsync(user);
+                await _userRepository.SaveChangesAsync();
+
+                var userDTO = new UserDTO
+                {
+                    UserId = user.UserId,
+                    Username = user.Username,
+                    Email = user.Email,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    PhoneNumber = user.PhoneNumber,
+                    IsActive = user.IsActive,
+                    CreatedAt = user.CreatedAt,
+                    UpdatedAt = user.UpdatedAt,
+                    LastLoginAt = user.LastLoginAt
+                };
+
+                return CreatedAtAction(nameof(GetUser), new { id = user.UserId }, userDTO);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error registering user");
+                return StatusCode(500, "Internal server error occurred while registering user");
+            }
+        }
+
+        /// <summary>
+        /// Login user
+        /// </summary>
+        [HttpPost("login")]
+        public async Task<ActionResult<LoginResponseDTO>> Login(LoginDTO loginDTO)
+        {
+            try
+            {
+                var user = await _userRepository.GetByUsernameAsync(loginDTO.Username);
+                if (user == null || !VerifyPassword(loginDTO.Password, user.PasswordHash))
+                {
+                    return Unauthorized("Invalid username or password");
+                }
+
+                if (!user.IsActive)
+                {
+                    return Unauthorized("Account is deactivated");
+                }
+
+                // Update last login time
+                user.LastLoginAt = DateTime.UtcNow;
+                await _userRepository.UpdateAsync(user);
+                await _userRepository.SaveChangesAsync();
+
+                var response = new LoginResponseDTO
+                {
+                    UserId = user.UserId,
+                    Username = user.Username,
+                    Email = user.Email,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    Token = "Bearer Token Implementation Pending", // TODO: Implement JWT token generation
+                    LoginTime = user.LastLoginAt.Value
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error during login");
+                return StatusCode(500, "Internal server error occurred during login");
+            }
+        }
+
+        /// <summary>
+        /// Update user profile
+        /// </summary>
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateUser(int id, UpdateUserDTO updateUserDTO)
+        {
+            try
+            {
+                var user = await _userRepository.GetByIdAsync(id);
+                if (user == null)
+                {
+                    return NotFound($"User with ID {id} not found");
+                }
+
+                // Check if email is being changed and if it already exists
+                if (!string.IsNullOrEmpty(updateUserDTO.Email) && updateUserDTO.Email != user.Email)
+                {
+                    var existingUser = await _userRepository.GetByEmailAsync(updateUserDTO.Email);
+                    if (existingUser != null)
+                    {
+                        return BadRequest("Email already exists");
+                    }
+                    user.Email = updateUserDTO.Email;
+                }
+
+                // Update user properties
+                if (!string.IsNullOrEmpty(updateUserDTO.FirstName))
+                    user.FirstName = updateUserDTO.FirstName;
+                
+                if (!string.IsNullOrEmpty(updateUserDTO.LastName))
+                    user.LastName = updateUserDTO.LastName;
+                
+                if (!string.IsNullOrEmpty(updateUserDTO.PhoneNumber))
+                    user.PhoneNumber = updateUserDTO.PhoneNumber;
+
+                user.UpdatedAt = DateTime.UtcNow;
+
+                await _userRepository.UpdateAsync(user);
+                await _userRepository.SaveChangesAsync();
+
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating user with ID {UserId}", id);
+                return StatusCode(500, "Internal server error occurred while updating user");
+            }
+        }
+
+        /// <summary>
+        /// Change user password
+        /// </summary>
+        [HttpPut("{id}/password")]
+        public async Task<IActionResult> ChangePassword(int id, ChangePasswordDTO changePasswordDTO)
+        {
+            try
+            {
+                var user = await _userRepository.GetByIdAsync(id);
+                if (user == null)
+                {
+                    return NotFound($"User with ID {id} not found");
+                }
+
+                // Verify current password
+                if (!VerifyPassword(changePasswordDTO.CurrentPassword, user.PasswordHash))
+                {
+                    return BadRequest("Current password is incorrect");
+                }
+
+                // Hash new password
+                user.PasswordHash = HashPassword(changePasswordDTO.NewPassword);
+                user.UpdatedAt = DateTime.UtcNow;
+
+                await _userRepository.UpdateAsync(user);
+                await _userRepository.SaveChangesAsync();
+
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error changing password for user with ID {UserId}", id);
+                return StatusCode(500, "Internal server error occurred while changing password");
+            }
+        }
+
+        /// <summary>
+        /// Deactivate user account
+        /// </summary>
+        [HttpPut("{id}/deactivate")]
+        public async Task<IActionResult> DeactivateUser(int id)
+        {
+            try
+            {
+                var user = await _userRepository.GetByIdAsync(id);
+                if (user == null)
+                {
+                    return NotFound($"User with ID {id} not found");
+                }
+
+                user.IsActive = false;
+                user.UpdatedAt = DateTime.UtcNow;
+
+                await _userRepository.UpdateAsync(user);
+                await _userRepository.SaveChangesAsync();
+
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deactivating user with ID {UserId}", id);
+                return StatusCode(500, "Internal server error occurred while deactivating user");
+            }
+        }
+
+        /// <summary>
+        /// Activate user account
+        /// </summary>
+        [HttpPut("{id}/activate")]
+        public async Task<IActionResult> ActivateUser(int id)
+        {
+            try
+            {
+                var user = await _userRepository.GetByIdAsync(id);
+                if (user == null)
+                {
+                    return NotFound($"User with ID {id} not found");
+                }
+
+                user.IsActive = true;
+                user.UpdatedAt = DateTime.UtcNow;
+
+                await _userRepository.UpdateAsync(user);
+                await _userRepository.SaveChangesAsync();
+
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error activating user with ID {UserId}", id);
+                return StatusCode(500, "Internal server error occurred while activating user");
+            }
+        }
+
+        /// <summary>
+        /// Get user's receipts
+        /// </summary>
+        [HttpGet("{id}/receipts")]
+        public async Task<ActionResult<IEnumerable<ReceiptDTO>>> GetUserReceipts(
+            int id,
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10)
+        {
+            try
+            {
+                var user = await _userRepository.GetByIdAsync(id);
+                if (user == null)
+                {
+                    return NotFound($"User with ID {id} not found");
+                }
+
+                var receipts = await _userRepository.GetUserReceiptsAsync(id, page, pageSize);
+                var receiptDTOs = receipts.Select(r => new ReceiptDTO
+                {
+                    ReceiptId = r.ReceiptId,
+                    StoreId = r.StoreId,
+                    PurchaseDate = r.PurchaseDate,
+                    TotalAmount = r.TotalAmount,
+                    SubtotalAmount = r.SubtotalAmount,
+                    TaxAmount = r.TaxAmount,
+                    DiscountAmount = r.DiscountAmount,
+                    TipAmount = r.TipAmount,
+                    PaymentMethod = r.PaymentMethod,
+                    ReceiptNumber = r.ReceiptNumber,
+                    CashierName = r.CashierName,
+                    Notes = r.Notes,
+                    ImagePath = r.ImagePath,
+                    ImageUrl = r.ImageUrl,
+                    ReceiptStatus = r.ReceiptStatus,
+                    IsReturn = r.IsReturn,
+                    OriginalReceiptId = r.OriginalReceiptId,
+                    CreatedAt = r.CreatedAt,
+                    UpdatedAt = r.UpdatedAt
+                });
+
+                return Ok(receiptDTOs);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving receipts for user with ID {UserId}", id);
+                return StatusCode(500, "Internal server error occurred while retrieving user receipts");
+            }
+        }
+
+        /// <summary>
+        /// Delete user (hard delete)
+        /// </summary>
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteUser(int id)
+        {
+            try
+            {
+                var user = await _userRepository.GetByIdAsync(id);
+                if (user == null)
+                {
+                    return NotFound($"User with ID {id} not found");
+                }
+
+                await _userRepository.DeleteAsync(user);
+                await _userRepository.SaveChangesAsync();
+
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting user with ID {UserId}", id);
+                return StatusCode(500, "Internal server error occurred while deleting user");
+            }
+        }
+
+        // Helper methods for password hashing
+        private string HashPassword(string password)
+        {
+            using (var sha256 = SHA256.Create())
+            {
+                var hashedBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
+                return Convert.ToBase64String(hashedBytes);
+            }
+        }
+
+        private bool VerifyPassword(string password, string hash)
+        {
+            var hashOfInput = HashPassword(password);
+            return hashOfInput == hash;
+        }
+    }
+}

@@ -1,0 +1,105 @@
+﻿@page "/"
+
+<PageTitle>Receipt Management - Dashboard</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-4 text-primary mb-4">
+                <i class="bi bi-receipt"></i> Receipt Management System
+            </h1>
+            <p class="lead">Manage your digital receipts, track expenses, and analyze spending patterns.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-primary">
+                <div class="card-body text-center">
+                    <i class="bi bi-receipt-cutoff display-1 text-primary"></i>
+                    <h5 class="card-title mt-3">Total Receipts</h5>
+                    <h2 class="text-primary">156</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-success">
+                <div class="card-body text-center">
+                    <i class="bi bi-currency-dollar display-1 text-success"></i>
+                    <h5 class="card-title mt-3">Total Spent</h5>
+                    <h2 class="text-success">$2,847.90</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-info">
+                <div class="card-body text-center">
+                    <i class="bi bi-shop display-1 text-info"></i>
+                    <h5 class="card-title mt-3">Stores</h5>
+                    <h2 class="text-info">23</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-warning">
+                <div class="card-body text-center">
+                    <i class="bi bi-tags display-1 text-warning"></i>
+                    <h5 class="card-title mt-3">Categories</h5>
+                    <h2 class="text-warning">12</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> Spending Trends</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Monthly spending analysis and trends will be displayed here.</p>
+                    <div class="bg-light p-4 rounded text-center">
+                        <i class="bi bi-bar-chart display-1 text-muted"></i>
+                        <p class="mt-2 mb-0">Chart visualization coming soon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Receipts</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Walmart</strong><br>
+                                <small class="text-muted">Oct 15, 2025</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">$45.67</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Target</strong><br>
+                                <small class="text-muted">Oct 14, 2025</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">$23.45</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Best Buy</strong><br>
+                                <small class="text-muted">Oct 13, 2025</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">$299.99</span>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="/receipts" class="btn btn-outline-primary btn-sm">View All Receipts</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

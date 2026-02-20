@@ -1,0 +1,58 @@
+Create a fully functional DataManagement Application
+Backend: ASP.NET Core Web API (handles business logic, data access, authentication, etc.)
+Frontend:
+Web: ASP.NET Core Blazor or React/Angular SPA
+Mobile: Xamarin.Forms or .NET MAUI (cross-platform mobile UI)
+Database Server: SQL Server (local instance) 
+Database: DataManagement
+Project Structure
+DataManagement.Api (ASP.NET Core Web API)
+DataManagement.Web (Blazor or SPA)
+DataManagement.Window (windows Application)
+DataManagement.Mobile (Xamarin/.NET MAUI)
+DataManagement.Core (Shared models, DTOs, business logic)
+DataManagement.Infrastructure (EF Core, DB context, migrations)
+Key Steps
+Initialize Solution & Projects
+Create a new solution and add the above projects.
+Design Database Schema
+Use EF Core to model entities: Users, Stores, Receipts, Products, Receipt_Items, Categories, Tags, AuditTrails.
+Add relationships, foreign keys, indexes, and proper data types.
+Implement API Endpoints
+CRUD for all entities, authentication, image upload, reporting, filtering, tagging.
+Frontend Integration
+Web: Build UI for all features.
+Mobile: Build UI for all features.
+Window: Build UI for all features.
+Performance & Integrity
+Add indexes, use decimal for money, Unicode strings, audit trails.
+Key Feature
+
+- **Users** - User account management
+- **Stores** - Store information and locations  
+- **Receipts** - Main receipt data with totals, dates, payment methods
+- **Products** - Product catalog with categories
+- **Receipt_Items** - Individual line items on receipts
+- **Categories** - Product categorization
+- **Tags** - Custom labeling system for receipts
+
+### **Advanced Features:**
+- **Multi-user support** with user-receipt associations
+- **Receipt image storage** for photo uploads
+- **Flexible payment method tracking**
+- **Tagging system** for custom organization
+- **Audit trails** with timestamps
+- **Data integrity** with proper foreign key constraints
+
+### **Performance Optimizations:**
+- Strategic indexing on frequently queried fields
+- Proper data types for monetary values
+- Unicode support for international use
+
+### **Supported Functionality:**
+- Track spending by store, category, or date range
+- Generate detailed expense reports
+- Search and filter receipts
+- Manage product catalogs
+- Tag receipts for custom organization
+- Store receipt images for reference

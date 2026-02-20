@@ -1,0 +1,117 @@
+<UserControl x:Class="DataManagement.Desktop.Views.TagsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.modernwpf.com/2019">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Button Grid.Column="1" Content="Add Tag" 
+                    Style="{StaticResource ViewActionButtonStyle}"
+                    Click="AddTag_Click"/>
+        </Grid>
+
+        <!-- Search & Filter -->
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <TextBox Name="SearchTextBox" Grid.Column="0" Margin="0,0,10,0"
+                     Background="{DynamicResource DashboardCardBgBrush}"
+                     Foreground="{DynamicResource DashboardTextPrimaryBrush}"
+                     BorderBrush="{DynamicResource DashboardBorderBrush}"
+                     Padding="8,6"
+                     TextChanged="SearchTextBox_TextChanged"
+                     KeyDown="SearchTextBox_KeyDown"/>
+            
+            <ComboBox Name="TagTypeFilter" Grid.Column="1" Margin="0,0,10,0" Width="120"
+                      MaxDropDownHeight="200">
+                <ComboBoxItem Content="All Types"/>
+                <ComboBoxItem Content="CUSTOM"/>
+                <ComboBoxItem Content="SYSTEM"/>
+                <ComboBoxItem Content="CATEGORY"/>
+            </ComboBox>
+            
+            <Button Grid.Column="2" Content="Search" Click="Search_Click" Padding="15,8"/>
+        </Grid>
+
+        <!-- Tags List -->
+        <DataGrid Grid.Row="2" Name="TagsDataGrid" 
+                  Style="{StaticResource ModernDataGridStyle}"
+                  MouseDoubleClick="TagsDataGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Tag" Width="200">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{Binding Color}" CornerRadius="3" Padding="8,2" Margin="0,0,10,0">
+                                    <TextBlock Text="{Binding TagName}" Foreground="White" FontWeight="SemiBold"/>
+                                </Border>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="200">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource DashboardTextPrimaryBrush}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Type" Binding="{Binding TagType}" Width="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource DashboardTextPrimaryBrush}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Usage Count" Binding="{Binding UsageCount}" Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource DashboardTextPrimaryBrush}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridCheckBoxColumn Header="Global" Binding="{Binding IsGlobal}" Width="70"/>
+                <DataGridCheckBoxColumn Header="Active" Binding="{Binding IsActive}" Width="70"/>
+                <DataGridTemplateColumn Header="Actions" Width="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Edit" Margin="2" Padding="8,4" Click="EditTag_Click"
+                                        Tag="{Binding TagId}"/>
+                                <Button Content="Delete" Margin="2" Padding="8,4" Click="DeleteTag_Click"
+                                        Tag="{Binding TagId}" Background="DarkRed" Foreground="White"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Loading Indicator -->
+        <Grid Grid.Row="2" Background="#80FFFFFF" Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ui:ProgressRing IsActive="True" Width="50" Height="50"/>
+                <TextBlock Text="Loading tags..." Style="{StaticResource LoadingTextStyle}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

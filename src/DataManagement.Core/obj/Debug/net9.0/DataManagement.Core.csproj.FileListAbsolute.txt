@@ -1,0 +1,11 @@
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\bin\Debug\net9.0\DataManagement.Core.deps.json
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\bin\Debug\net9.0\DataManagement.Core.dll
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\bin\Debug\net9.0\DataManagement.Core.pdb
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\obj\Debug\net9.0\DataManagement.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\obj\Debug\net9.0\DataManagement.Core.AssemblyInfoInputs.cache
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\obj\Debug\net9.0\DataManagement.Core.AssemblyInfo.cs
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\obj\Debug\net9.0\DataManagement.Core.csproj.CoreCompileInputs.cache
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\obj\Debug\net9.0\DataManagement.Core.dll
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\obj\Debug\net9.0\refint\DataManagement.Core.dll
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\obj\Debug\net9.0\DataManagement.Core.pdb
+C:\Users\Anshul.Gupta\Projects\RnD\DataManagement\src\DataManagement.Core\obj\Debug\net9.0\ref\DataManagement.Core.dll

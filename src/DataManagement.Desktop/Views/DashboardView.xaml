@@ -1,0 +1,290 @@
+<UserControl x:Class="DataManagement.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:DataManagement.Desktop.ViewModels">
+    <UserControl.Resources>
+        <!-- Resources will inherit from MainWindow theme -->
+    </UserControl.Resources>
+    
+    <!-- Remove the DataContext - will be set in code-behind -->
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="0,0,0,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Key Metrics Cards -->
+            <Grid Grid.Row="0" Margin="0,0,0,25">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Total Revenue Card -->
+                <Border Grid.Column="0" Style="{StaticResource MaterialCard}" Margin="0,0,15,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="💰" FontSize="20" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Total Spent" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding DashboardData.TotalSpent, StringFormat=C, FallbackValue='$780.00'}" 
+                                   FontSize="24" FontWeight="Bold" 
+                                   Foreground="{DynamicResource DashboardTextPrimaryBrush}" 
+                                   Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="{DynamicResource DashboardSuccessBrush}" CornerRadius="10" 
+                                    Padding="6,2" Margin="0,0,8,0">
+                                <TextBlock Text="↗ 5.8%" FontSize="11" FontWeight="SemiBold" 
+                                           Foreground="White"/>
+                            </Border>
+                            <TextBlock Text="vs last month" FontSize="11" 
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- New Orders Card -->
+                <Border Grid.Column="1" Style="{StaticResource MaterialCard}" Margin="7.5,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="📋" FontSize="20" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Total Receipts" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding DashboardData.TotalReceipts, FallbackValue='730'}" 
+                                   FontSize="24" FontWeight="Bold" 
+                                   Foreground="{DynamicResource DashboardTextPrimaryBrush}" 
+                                   Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="{DynamicResource DashboardSuccessBrush}" CornerRadius="10" 
+                                    Padding="6,2" Margin="0,0,8,0">
+                                <TextBlock Text="↗ 8.1%" FontSize="11" FontWeight="SemiBold" 
+                                           Foreground="White"/>
+                            </Border>
+                            <TextBlock Text="vs last month" FontSize="11" 
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Sessions Card -->
+                <Border Grid.Column="2" Style="{StaticResource MaterialCard}" Margin="7.5,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="👥" FontSize="20" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Categories" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding DashboardData.TotalCategories, FallbackValue='161'}" 
+                                   FontSize="24" FontWeight="Bold" 
+                                   Foreground="{DynamicResource DashboardTextPrimaryBrush}" 
+                                   Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="{DynamicResource DashboardWarningBrush}" CornerRadius="10" 
+                                    Padding="6,2" Margin="0,0,8,0">
+                                <TextBlock Text="↗ 0.7%" FontSize="11" FontWeight="SemiBold" 
+                                           Foreground="White"/>
+                            </Border>
+                            <TextBlock Text="vs last month" FontSize="11" 
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Conversion Rate Card -->
+                <Border Grid.Column="3" Style="{StaticResource MaterialCard}" Margin="15,0,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="📊" FontSize="20" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Growth Rate" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="2.8%" FontSize="24" FontWeight="Bold" 
+                                   Foreground="{DynamicResource DashboardTextPrimaryBrush}" 
+                                   Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="{DynamicResource DashboardSuccessBrush}" CornerRadius="10" 
+                                    Padding="6,2" Margin="0,0,8,0">
+                                <TextBlock Text="↗ 1.9%" FontSize="11" FontWeight="SemiBold" 
+                                           Foreground="White"/>
+                            </Border>
+                            <TextBlock Text="vs last month" FontSize="11" 
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Date Range Selector -->
+            <Border Grid.Row="1" Style="{StaticResource MaterialCard}" Margin="0,0,0,25" 
+                    HorizontalAlignment="Left" Padding="20,15">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📅" FontSize="16" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Period:" VerticalAlignment="Center" Margin="0,0,15,0" 
+                               FontWeight="Medium" FontSize="14"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <DatePicker SelectedDate="{Binding StartDate}" Margin="0,0,15,0" 
+                                MinWidth="120"/>
+                    <TextBlock Text="to" VerticalAlignment="Center" Margin="0,0,15,0" 
+                               FontWeight="Medium" FontSize="14"
+                               Foreground="{DynamicResource DashboardTextSecondaryBrush}"/>
+                    <DatePicker SelectedDate="{Binding EndDate}" Margin="0,0,20,0" 
+                                MinWidth="120"/>
+                    <Button Content="Refresh" Command="{Binding RefreshDataCommand}" 
+                            Style="{StaticResource DashboardPrimaryButton}" Padding="20,8" FontSize="12"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Charts Section -->
+            <Grid Grid.Row="2" Margin="0,0,0,25">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Income vs Expense Chart -->
+                <Border Grid.Column="0" Style="{StaticResource MaterialCard}" Margin="0,0,15,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <TextBlock Text="📈 Income vs Expense" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource DashboardTextPrimaryBrush}" 
+                                       VerticalAlignment="Center"/>
+                            <Border Background="{DynamicResource DashboardCardBgBrush}" CornerRadius="15" 
+                                    Padding="10,5" Margin="20,0,0,0" BorderBrush="{DynamicResource DashboardBorderBrush}" 
+                                    BorderThickness="1">
+                                <TextBlock Text="This Year" FontSize="12" 
+                                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"/>
+                            </Border>
+                        </StackPanel>
+                        <!-- Placeholder for chart -->
+                        <Border Background="{DynamicResource DashboardContentBgBrush}" CornerRadius="8" 
+                                Height="200" Margin="0,10,0,0">
+                            <TextBlock Text="📊 Chart Area - Income vs Expense visualization would go here" 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       FontStyle="Italic"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Sessions Device -->
+                <Border Grid.Column="1" Style="{StaticResource MaterialCard}" Margin="15,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="📱 Device Analytics" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource DashboardTextPrimaryBrush}" Margin="0,0,0,20"/>
+                        
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="96.8%" FontSize="28" FontWeight="Bold" 
+                                       Foreground="{DynamicResource DashboardTextPrimaryBrush}" 
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="All Device Success ratio" FontSize="12" 
+                                       Foreground="{DynamicResource DashboardTextSecondaryBrush}" 
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,8">
+                                <Ellipse Width="10" Height="10" Fill="{DynamicResource DashboardAccentBrush}" 
+                                         VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Desktop" FontSize="12" 
+                                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,8">
+                                <Ellipse Width="10" Height="10" Fill="{DynamicResource DashboardSuccessBrush}" 
+                                         VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Mobile" FontSize="12" 
+                                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,8">
+                                <Ellipse Width="10" Height="10" Fill="{DynamicResource DashboardWarningBrush}" 
+                                         VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Tablet" FontSize="12" 
+                                           Foreground="{DynamicResource DashboardTextSecondaryBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Recent Activity -->
+            <Border Grid.Row="3" Style="{StaticResource MaterialCard}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <TextBlock Text="🕒 Recent Activity" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                        <Button Content="View All" Style="{StaticResource DashboardSecondaryButton}" 
+                                Padding="12,6" FontSize="11" Margin="20,0,0,0"/>
+                    </StackPanel>
+                    
+                    <StackPanel>
+                        <Border Background="{DynamicResource DashboardContentBgBrush}" CornerRadius="8" 
+                                Padding="15" Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{DynamicResource DashboardSuccessBrush}" CornerRadius="15" 
+                                        Width="30" Height="30" Margin="0,0,15,0">
+                                    <TextBlock Text="✓" Foreground="White" HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center" FontWeight="Bold"/>
+                                </Border>
+                                <StackPanel>
+                                    <TextBlock Text="New receipt added" FontWeight="SemiBold" FontSize="14"
+                                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                                    <TextBlock Text="2 minutes ago" FontSize="12" 
+                                               Foreground="{DynamicResource DashboardTextSecondaryBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Background="{DynamicResource DashboardContentBgBrush}" CornerRadius="8" 
+                                Padding="15" Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{DynamicResource DashboardAccentBrush}" CornerRadius="15" 
+                                        Width="30" Height="30" Margin="0,0,15,0">
+                                    <TextBlock Text="📊" Foreground="White" HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel>
+                                    <TextBlock Text="Monthly report generated" FontWeight="SemiBold" FontSize="14"
+                                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                                    <TextBlock Text="1 hour ago" FontSize="12" 
+                                               Foreground="{DynamicResource DashboardTextSecondaryBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Background="{DynamicResource DashboardContentBgBrush}" CornerRadius="8" 
+                                Padding="15">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{DynamicResource DashboardWarningBrush}" CornerRadius="15" 
+                                        Width="30" Height="30" Margin="0,0,15,0">
+                                    <TextBlock Text="⚠" Foreground="White" HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel>
+                                    <TextBlock Text="Backup completed" FontWeight="SemiBold" FontSize="14"
+                                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                                    <TextBlock Text="3 hours ago" FontSize="12" 
+                                               Foreground="{DynamicResource DashboardTextSecondaryBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

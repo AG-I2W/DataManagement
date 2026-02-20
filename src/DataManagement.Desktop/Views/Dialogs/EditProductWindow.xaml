@@ -1,0 +1,203 @@
+<Window x:Class="DataManagement.Desktop.Views.EditProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        Title="Edit Product" Height="650" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource DashboardContentBgBrush}">
+    
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource DashboardCardBgBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource DashboardTextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource DashboardBorderBrush}"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+    </Window.Resources>
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Edit Product" 
+                       FontSize="24" 
+                       FontWeight="Bold" 
+                       Margin="0,0,0,5"
+                       Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+            <TextBlock Text="Update product information" 
+                       FontSize="14" 
+                       Opacity="0.7"
+                       Foreground="{DynamicResource DashboardTextSecondaryBrush}"/>
+        </StackPanel>
+
+        <!-- Form with ScrollViewer -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                
+                <!-- Product Name -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Product Name *" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <TextBox Name="ProductNameTextBox" 
+                             Height="35" 
+                             Padding="10,8"
+                             Style="{DynamicResource ModernTextBoxStyle}"/>
+                </StackPanel>
+
+                <!-- Brand -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Brand" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <TextBox Name="BrandTextBox" 
+                             Height="35" 
+                             Padding="10,8"
+                             Style="{DynamicResource ModernTextBoxStyle}"/>
+                </StackPanel>
+
+                <!-- Category -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Category" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <ComboBox Name="CategoryComboBox" 
+                              Height="35" 
+                              DisplayMemberPath="CategoryName" 
+                              SelectedValuePath="CategoryId"/>
+                </StackPanel>
+
+                <!-- Barcode -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Barcode" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <TextBox Name="BarcodeTextBox" 
+                             Height="35" 
+                             Padding="10,8"
+                             Style="{DynamicResource ModernTextBoxStyle}"/>
+                </StackPanel>
+
+                <!-- UPC Code -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="UPC Code" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <TextBox Name="UpcCodeTextBox" 
+                             Height="35" 
+                             Padding="10,8"
+                             Style="{DynamicResource ModernTextBoxStyle}"/>
+                </StackPanel>
+
+                <!-- Unit Type -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Unit Type *" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <ComboBox Name="UnitTypeComboBox" 
+                              Height="35">
+                        <ComboBoxItem Content="Each"/>
+                        <ComboBoxItem Content="Pound"/>
+                        <ComboBoxItem Content="Ounce"/>
+                        <ComboBoxItem Content="Kilogram"/>
+                        <ComboBoxItem Content="Gram"/>
+                        <ComboBoxItem Content="Liter"/>
+                        <ComboBoxItem Content="Milliliter"/>
+                        <ComboBoxItem Content="Gallon"/>
+                        <ComboBoxItem Content="Package"/>
+                        <ComboBoxItem Content="Box"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Average Price -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Average Price" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" 
+                                   Text="$" 
+                                   VerticalAlignment="Center" 
+                                   Margin="10,0,5,0" 
+                                   FontSize="16"
+                                   Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                        <TextBox Grid.Column="1" 
+                                 Name="AveragePriceTextBox" 
+                                 Height="35" 
+                                 Padding="10,8"
+                                 Style="{DynamicResource ModernTextBoxStyle}"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Description -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Description" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                    <TextBox Name="DescriptionTextBox" 
+                             Height="80" 
+                             Padding="10,8" 
+                             TextWrapping="Wrap" 
+                             AcceptsReturn="True"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             Style="{DynamicResource ModernTextBoxStyle}"/>
+                </StackPanel>
+
+                <!-- Is Active -->
+                <StackPanel Margin="0,0,0,15">
+                    <CheckBox Name="IsActiveCheckBox" 
+                              Content="Is Active" 
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource DashboardTextPrimaryBrush}"/>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Cancel" 
+                    Padding="20,10" 
+                    Margin="0,0,10,0" 
+                    Click="Cancel_Click"
+                    Style="{DynamicResource CancelButtonStyle}"/>
+            <Button Content="Update Product" 
+                    Padding="20,10"
+                    Click="UpdateProduct_Click"
+                    Style="{DynamicResource ViewActionButtonStyle}"/>
+        </StackPanel>
+
+        <!-- Loading Overlay -->
+        <Grid Grid.Row="0" Grid.RowSpan="3" 
+              Background="{DynamicResource DashboardLoadingOverlayBrush}" 
+              Name="LoadingPanel"
+              Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ui:ProgressRing IsActive="True" Width="50" Height="50"/>
+                <TextBlock Text="Loading product..." 
+                           Margin="0,10,0,0"
+                           Style="{DynamicResource LoadingTextStyle}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

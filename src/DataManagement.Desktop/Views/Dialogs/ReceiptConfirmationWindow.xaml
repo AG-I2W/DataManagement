@@ -1,0 +1,159 @@
+<Window x:Class="DataManagement.Desktop.Views.ReceiptConfirmationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Confirm Scanned Receipt" Height="600" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Receipt Scan Results" FontSize="24" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock Text="Please review and confirm the extracted information" FontSize="14" Opacity="0.7"/>
+        </StackPanel>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                
+                <!-- Image Preview -->
+                <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Scanned Image" FontWeight="SemiBold" Margin="10,10,10,5"/>
+                        <Image Name="ReceiptImagePreview" 
+                               MaxHeight="200" 
+                               Stretch="Uniform"
+                               StretchDirection="DownOnly"
+                               Margin="10,0,10,10"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Extracted Data -->
+                <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="Extracted Information" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,15"/>
+
+                        <!-- Store Information -->
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Store" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <ComboBox Name="StoreComboBox" 
+                                      DisplayMemberPath="StoreName" 
+                                      SelectedValuePath="StoreId"
+                                      Height="35"/>
+                        </StackPanel>
+
+                        <!-- Purchase Date -->
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Purchase Date *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <DatePicker Name="PurchaseDatePicker" Height="35"/>
+                        </StackPanel>
+
+                        <!-- Financial Information -->
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Total Amount *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <TextBox Name="TotalAmountTextBox" Height="35" Padding="8"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Subtotal Amount" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <TextBox Name="SubtotalAmountTextBox" Height="35" Padding="8"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Tax Amount" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <TextBox Name="TaxAmountTextBox" Height="35" Padding="8"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Discount Amount" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <TextBox Name="DiscountAmountTextBox" Height="35" Padding="8"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Payment Method -->
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Payment Method *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <ComboBox Name="PaymentMethodComboBox" Height="35">
+                                <ComboBoxItem Content="Cash"/>
+                                <ComboBoxItem Content="Credit Card"/>
+                                <ComboBoxItem Content="Debit Card"/>
+                                <ComboBoxItem Content="Check"/>
+                                <ComboBoxItem Content="Gift Card"/>
+                                <ComboBoxItem Content="Mobile Payment"/>
+                                <ComboBoxItem Content="Other"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Receipt Details -->
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Receipt Number" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox Name="ReceiptNumberTextBox" Height="35" Padding="8"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Cashier Name" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox Name="CashierNameTextBox" Height="35" Padding="8"/>
+                        </StackPanel>
+
+                        <!-- Notes -->
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Notes" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox Name="NotesTextBox" 
+                                     Height="80" 
+                                     Padding="8" 
+                                     TextWrapping="Wrap" 
+                                     AcceptsReturn="True"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                        </StackPanel>
+
+                        <!-- OCR Confidence -->
+                        <Border Background="LightYellow" BorderBrush="Orange" BorderThickness="1" CornerRadius="3" Padding="10" Margin="0,10,0,0">
+                            <StackPanel>
+                                <TextBlock Text="⚠️ OCR Detection Notice" FontWeight="SemiBold"/>
+                                <TextBlock Text="This information was automatically extracted from the receipt image. Please review and correct any errors before saving." 
+                                           TextWrapping="Wrap" 
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Cancel" 
+                    Padding="20,10" 
+                    Margin="0,0,10,0" 
+                    Click="Cancel_Click"/>
+            <Button Content="Save Receipt" 
+                    Padding="20,10"
+                    Background="{DynamicResource SystemControlBackgroundAccentBrush}"
+                    Foreground="White"
+                    Click="SaveReceipt_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
